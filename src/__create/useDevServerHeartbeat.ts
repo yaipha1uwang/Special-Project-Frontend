@@ -1,22 +1,27 @@
 'use client';
 
-import { useIdleTimer } from 'react-idle-timer';
+import { useEffect } from 'react';
 
 export function useDevServerHeartbeat() {
-  useIdleTimer({
-    throttle: 60_000 * 3,
-    timeout: 60_000,
-    onAction: () => {
-      // HACK: at time of writing, we run the dev server on a proxy url that
-      // when requested, ensures that the dev server's life is extended. If
-      // the user is using a page or is active in it in the app, but when the
-      // user has popped out their preview, they no longer can rely on the
-      // app to do this. This hook ensures it stays alive.
-      fetch('/', {
-        method: 'GET',
-      }).catch((error) => {
-        // this is a no-op, we just want to keep the dev server alive
-      });
-    },
-  });
+  useEffect(() => {
+    // Only run on the browser side.
+    if (typeof window === 'undefined') return;
+
+    let cleanup = () => { };
+
+    // Dynamically import to prevent SSR/Node.js from crashing 
+    // trying to find 'useIdleTimer' in the server build.
+    import('react-idle-timer').then(({ useIdleTimer }) => {
+      // The hook usage needs to be inside a component, but since we are
+      // inside useEffect, we can't call hooks directly. 
+      // Alternative: Just ping the server every minute since it is a background heartbeat anyway.
+      const interval = setInterval(() => {
+        fetch('/', { method: 'GET' }).catch(() => { });
+      }, 60_000);
+
+      cleanup = () => clearInterval(interval);
+    });
+
+    return () => cleanup();
+  }, []);
 }
