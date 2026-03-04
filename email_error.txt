@@ -1,0 +1,74 @@
+﻿node : node:internal/mo
+dules/package_json_read
+er:316
+At line:1 char:1
++ node scripts/email_wo
+rker.js 2>&1 | 
+Out-File -FilePath 
+email_error.tx ...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (node:internal   
+ /m...json_reader:3    
+16:String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+  throw new ERR_MODULE_
+NOT_FOUND(packageName, 
+fileURLToPath(base), 
+null);
+        ^
+
+Error [ERR_MODULE_NOT_F
+OUND]: Cannot find 
+package 'dotenv' 
+imported from C:\Users\
+syaip\Downloads\Study P
+lanner\apps\web\scripts
+\email_worker.js
+    at Object.getPackag
+eJSONURL (node:internal
+/modules/package_json_r
+eader:316:9)
+    at packageResolve (
+node:internal/modules/e
+sm/resolve:768:81)
+    at moduleResolve (n
+ode:internal/modules/es
+m/resolve:858:18)
+    at defaultResolve (
+node:internal/modules/e
+sm/resolve:990:11)
+    at 
+#cachedDefaultResolve (
+node:internal/modules/e
+sm/loader:718:20)
+    at #resolveAndMaybe
+BlockOnLoaderThread (no
+de:internal/modules/esm
+/loader:735:38)
+    at ModuleLoader.res
+olveSync (node:internal
+/modules/esm/loader:764
+:52)
+    at #resolve (node:i
+nternal/modules/esm/loa
+der:700:17)
+    at ModuleLoader.get
+OrCreateModuleJob (node
+:internal/modules/esm/l
+oader:620:35)
+    at 
+ModuleJob.syncLink (nod
+e:internal/modules/esm/
+module_job:143:33) {
+  code: 
+'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.13.0

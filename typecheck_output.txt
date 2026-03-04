@@ -1,0 +1,18 @@
+﻿
+> typecheck
+> react-router typegen && tsc --noEmit
+
+.react-router/types/src/app/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/account/logout/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/account/logout/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/account/signin/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/account/signin/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/account/signup/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/account/signup/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/analytics/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/analytics/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/chat/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/chat/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/dashboard/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/dashboard/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/onboarding/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/onboarding/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/pomodoro/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/pomodoro/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/settings/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/settings/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/subjects/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/subjects/page.jsx' implicitly has an 'any' type.
+.react-router/types/src/app/tasks/+types/page.ts(8,29): error TS7016: Could not find a declaration file for module '../page.js'. 'C:/Users/syaip/Downloads/Study Planner/apps/web/src/app/tasks/page.jsx' implicitly has an 'any' type.
+src/__create/fetch.ts(15,29): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Console & Record<"level", unknown>'.
+  No index signature with a parameter of type 'string' was found on type 'Console & Record<"level", unknown>'.

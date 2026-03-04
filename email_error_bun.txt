@@ -1,0 +1,27 @@
+﻿bun : error: Cannot 
+find module 
+'dotenv/config.js' 
+from 'C:\Users\syaip\Do
+wnloads\Study Planner\a
+pps\web\scripts\email_w
+orker.js'
+At line:1 char:1
++ bun run scripts/email
+_worker.js 2>&1 | 
+Out-File -FilePath 
+email_error ...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (error: Cannot   
+  f...mail_worker.j    
+s':String) [], Rem    
+oteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+
+Bun v1.3.10 (Windows 
+x64)

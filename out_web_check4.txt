@@ -1,0 +1,35 @@
+
+> dev
+> react-router dev
+
+[2m2:17:49 pm[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because lockfile has changed
+Port 4000 is in use, trying another one...
+  [32m???[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4001[22m/[39m
+  [32m???[39m  [1mNetwork[22m: [36mhttp://192.168.54.220:[1m4001[22m/[39m
+[2m[32m  ???[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+node.exe : Browserslist: 
+browsers data 
+(caniuse-lite) is 10 
+months old. Please run:
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: (Bro  
+  wserslist: b...ld. Ple   
+ ase run::String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+  npx update-browserslist-d
+b@latest
+  Why you should do it 
+regularly: https://github.c
+om/browserslist/update-db#r
+eadme

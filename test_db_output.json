@@ -1,0 +1,44 @@
+{
+  "dailyStats": [
+    {
+      "user_id": "675e55b6-86a6-4574-9467-54daeabfa541",
+      "completed_at": null,
+      "my_shifted_timestamp": null,
+      "my_date": null,
+      "now_timestamp": "2026-02-28T18:44:05.477Z",
+      "today_date": "2026-02-28T18:30:00.000Z"
+    }
+  ],
+  "weeklyStats": [
+    {
+      "date": "2026-02-21T18:30:00.000Z",
+      "sessions": "6",
+      "total_minutes": "150"
+    },
+    {
+      "date": "2026-02-23T18:30:00.000Z",
+      "sessions": "4",
+      "total_minutes": "100"
+    },
+    {
+      "date": "2026-02-24T18:30:00.000Z",
+      "sessions": "4",
+      "total_minutes": "100"
+    },
+    {
+      "date": "2026-02-25T18:30:00.000Z",
+      "sessions": "4",
+      "total_minutes": "100"
+    },
+    {
+      "date": "2026-02-26T18:30:00.000Z",
+      "sessions": "4",
+      "total_minutes": "100"
+    },
+    {
+      "date": "2026-02-27T18:30:00.000Z",
+      "sessions": "5",
+      "total_minutes": "101"
+    }
+  ]
+}
