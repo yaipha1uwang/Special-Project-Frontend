@@ -4,9 +4,12 @@ import useAuth from "@/utils/useAuth";
 export default function SignUpPage() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   const { signUpWithCredentials } = useAuth();
 
@@ -15,7 +18,7 @@ export default function SignUpPage() {
     setLoading(true);
     setError(null);
 
-    if (!email || !password) {
+    if (!name || !email || !password) {
       setError("Please fill in all fields");
       setLoading(false);
       return;
@@ -23,6 +26,12 @@ export default function SignUpPage() {
 
     if (password.length < 6) {
       setError("Password must be at least 6 characters");
+      setLoading(false);
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("Passwords do not match");
       setLoading(false);
       return;
     }
@@ -42,91 +51,156 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-gradient-to-br from-[#F5F4F0] to-[#ECEAE7] dark:from-[#0F0F0F] dark:to-[#1A1A1A] p-4">
-      <form
-        noValidate
-        onSubmit={onSubmit}
-        className="w-full max-w-md rounded-3xl bg-white dark:bg-[#1E1E1E] p-8 md:p-10 shadow-xl"
-      >
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-[#0D0D0D] dark:text-white mb-2 font-instrument-serif">
-            Get Started
-          </h1>
-          <p className="text-[#6F6E6B] dark:text-[#B0B0B0]">
-            Create your account to start planning
-          </p>
-        </div>
+    <div className="flex min-h-screen w-full items-center justify-center bg-[#F0EFEB] p-4">
+      <div className="w-full max-w-md">
+        {/* Card */}
+        <div className="rounded-3xl bg-white p-8 shadow-sm border border-gray-100">
 
-        <div className="space-y-5">
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-[#0D0D0D] dark:text-white">
-              Name
-            </label>
-            <input
-              name="name"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Enter your name"
-              className="w-full px-4 py-3 rounded-2xl border border-[#E0E0E0] dark:border-[#404040] bg-white dark:bg-[#262626] text-[#0D0D0D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#8B70F6] focus:border-transparent"
-            />
+          {/* Header */}
+          <div className="text-center mb-7">
+            <h1
+              className="text-[2rem] font-bold text-[#1a1a1a] mb-1.5"
+              style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
+            >
+              Get Started
+            </h1>
+            <p className="text-sm text-[#8B70F6]">
+              Create your account to start planning
+            </p>
           </div>
 
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-[#0D0D0D] dark:text-white">
-              Email
-            </label>
-            <input
-              required
-              name="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              className="w-full px-4 py-3 rounded-2xl border border-[#E0E0E0] dark:border-[#404040] bg-white dark:bg-[#262626] text-[#0D0D0D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#8B70F6] focus:border-transparent"
-            />
-          </div>
+          {/* Form */}
+          <form noValidate onSubmit={onSubmit} className="space-y-4">
 
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-[#0D0D0D] dark:text-white">
-              Password
-            </label>
-            <input
-              required
-              name="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-2xl border border-[#E0E0E0] dark:border-[#404040] bg-white dark:bg-[#262626] text-[#0D0D0D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#8B70F6] focus:border-transparent"
-              placeholder="Create a password (min 6 characters)"
-            />
-          </div>
-
-          {error && (
-            <div className="rounded-2xl bg-red-50 dark:bg-red-900/20 p-3 text-sm text-red-600 dark:text-red-400">
-              {error}
+            {/* Name */}
+            <div>
+              <label className="block text-sm font-semibold text-[#8B70F6] mb-1.5">
+                Name
+              </label>
+              <input
+                required
+                name="name"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter your name"
+                className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B70F6]/30 focus:border-[#8B70F6] transition-colors text-sm"
+              />
             </div>
-          )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-2xl bg-[#8B70F6] hover:bg-[#7A5FE8] dark:bg-[#9D7DFF] dark:hover:bg-[#8B70F6] px-6 py-3 text-base font-semibold text-white transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#8B70F6] focus:ring-offset-2 disabled:opacity-50"
-          >
-            {loading ? "Creating account..." : "Sign Up"}
-          </button>
+            {/* Email */}
+            <div>
+              <label className="block text-sm font-semibold text-[#8B70F6] mb-1.5">
+                Email
+              </label>
+              <input
+                required
+                name="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B70F6]/30 focus:border-[#8B70F6] transition-colors text-sm"
+              />
+            </div>
 
-          <p className="text-center text-sm text-[#6F6E6B] dark:text-[#B0B0B0]">
+            {/* Password */}
+            <div>
+              <label className="block text-sm font-semibold text-[#8B70F6] mb-1.5">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  required
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Create a password (min 6 characters)"
+                  className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B70F6]/30 focus:border-[#8B70F6] transition-colors text-sm pr-11"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                  tabIndex={-1}
+                >
+                  {showPassword ? (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" /><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                  ) : (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Confirm Password */}
+            <div>
+              <label className="block text-sm font-semibold text-[#8B70F6] mb-1.5">
+                Confirm Password
+              </label>
+              <div className="relative">
+                <input
+                  required
+                  name="confirmPassword"
+                  type={showConfirm ? "text" : "password"}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Re-enter your password"
+                  className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B70F6]/30 focus:border-[#8B70F6] transition-colors text-sm pr-11"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirm(!showConfirm)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                  tabIndex={-1}
+                >
+                  {showConfirm ? (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" /><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                  ) : (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Error */}
+            {error && (
+              <div className="rounded-2xl bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-600">
+                {error}
+              </div>
+            )}
+
+            {/* Submit */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-2xl bg-[#8B70F6] hover:bg-[#7A5FE8] active:bg-[#6A4FD8] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#8B70F6] focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed mt-1"
+            >
+              {loading ? (
+                <span className="flex items-center justify-center gap-2">
+                  <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                  </svg>
+                  Creating account...
+                </span>
+              ) : "Sign Up"}
+            </button>
+          </form>
+
+          {/* Footer */}
+          <p className="text-center text-sm text-gray-500 mt-5">
             Already have an account?{" "}
             <a
               href="/account/signin"
-              className="text-[#8B70F6] hover:text-[#7A5FE8] dark:text-[#9D7DFF] dark:hover:text-[#8B70F6] font-medium"
+              className="text-[#8B70F6] hover:text-[#7A5FE8] font-semibold transition-colors"
             >
               Sign in
             </a>
           </p>
         </div>
-      </form>
+      </div>
     </div>
   );
 }
