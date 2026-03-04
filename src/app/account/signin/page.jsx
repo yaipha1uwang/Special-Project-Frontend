@@ -1,93 +1,70 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import useAuth from "@/utils/useAuth";
 
 export default function SignInPage() {
-  const navigate = useNavigate();
-  const [step, setStep] = useState("EMAIL"); // "EMAIL" | "OTP"
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
-
   const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
-  const handleSendOtp = async (e) => {
+  const { signInWithCredentials } = useAuth();
+
+  const onSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
 
-    if (!email) {
-      setError("Please enter your email address");
+    if (!email || !password) {
+      setError("Please fill in all fields");
       setLoading(false);
       return;
     }
 
     try {
-      const res = await fetch("/api/auth/send-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+      const result = await signInWithCredentials({
+        email,
+        password,
+        callbackUrl: "/dashboard",
+        redirect: false,
       });
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to send OTP code");
+      if (result?.error) {
+        setError("Invalid email or password. Please try again.");
+        setLoading(false);
+      } else {
+        window.location.href = "/dashboard";
       }
-
-      setStep("OTP");
     } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleVerifyOtp = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
-
-    if (!otp || otp.length < 6) {
-      setError("Please enter the 6-digit code");
-      setLoading(false);
-      return;
-    }
-
-    try {
-      const res = await fetch("/api/auth/callback/email-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, otp }),
-      });
-
-      if (!res.ok) {
-        throw new Error("Invalid or expired code. Please try again.");
-      }
-
-      navigate("/dashboard");
-    } catch (err) {
-      setError(err.message);
+      setError("Something went wrong. Please try again.");
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center bg-gradient-to-br from-[#F5F4F0] to-[#ECEAE7] dark:from-[#0F0F0F] dark:to-[#1A1A1A] p-4">
-      <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#1E1E1E] p-8 md:p-10 shadow-xl">
+    <div className="flex min-h-screen w-full items-center justify-center bg-[#F0EFEB] p-4">
+      <div className="w-full max-w-md">
+        {/* Card */}
+        <div className="rounded-3xl bg-white p-8 shadow-sm border border-gray-100">
 
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-[#0D0D0D] dark:text-white mb-2 font-instrument-serif">
-            Welcome Back
-          </h1>
-          <p className="text-[#6F6E6B] dark:text-[#B0B0B0]">
-            {step === "EMAIL" ? "Sign in to continue your study journey" : `Enter the code sent to ${email}`}
-          </p>
-        </div>
+          {/* Header */}
+          <div className="text-center mb-7">
+            <h1
+              className="text-[2rem] font-bold text-[#1a1a1a] mb-1.5"
+              style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
+            >
+              Welcome Back
+            </h1>
+            <p className="text-sm text-[#8B70F6]">
+              Sign in to continue your study journey
+            </p>
+          </div>
 
-        {step === "EMAIL" ? (
-          <form noValidate onSubmit={handleSendOtp} className="space-y-5">
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-[#0D0D0D] dark:text-white">
+          {/* Form */}
+          <form noValidate onSubmit={onSubmit} className="space-y-4">
+            {/* Email */}
+            <div>
+              <label className="block text-sm font-semibold text-[#8B70F6] mb-1.5">
                 Email
               </label>
               <input
@@ -97,79 +74,76 @@ export default function SignInPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="w-full px-4 py-3 rounded-2xl border border-[#E0E0E0] dark:border-[#404040] bg-white dark:bg-[#262626] text-[#0D0D0D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#8B70F6] focus:border-transparent"
+                className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B70F6]/30 focus:border-[#8B70F6] transition-colors text-sm"
               />
             </div>
 
-            {error && (
-              <div className="rounded-2xl bg-red-50 dark:bg-red-900/20 p-3 text-sm text-red-600 dark:text-red-400">
-                {error}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-2xl bg-[#8B70F6] hover:bg-[#7A5FE8] dark:bg-[#9D7DFF] dark:hover:bg-[#8B70F6] px-6 py-3 text-base font-semibold text-white transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#8B70F6] focus:ring-offset-2 disabled:opacity-50"
-            >
-              {loading ? "Sending Code..." : "Send Verification Code"}
-            </button>
-          </form>
-        ) : (
-          <form noValidate onSubmit={handleVerifyOtp} className="space-y-5">
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-[#0D0D0D] dark:text-white">
-                6-Digit Login Code
+            {/* Password */}
+            <div>
+              <label className="block text-sm font-semibold text-[#8B70F6] mb-1.5">
+                Password
               </label>
-              <input
-                required
-                name="otp"
-                type="text"
-                maxLength={6}
-                value={otp}
-                onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ''))} // only numbers allowed
-                placeholder="------"
-                className="w-full px-4 py-3 rounded-2xl border border-[#E0E0E0] dark:border-[#404040] bg-white dark:bg-[#262626] text-[#0D0D0D] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#8B70F6] focus:border-transparent text-center tracking-[1em] text-lg font-bold"
-              />
+              <div className="relative">
+                <input
+                  required
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B70F6]/30 focus:border-[#8B70F6] transition-colors text-sm pr-11"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                  tabIndex={-1}
+                >
+                  {showPassword ? (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" /><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                  ) : (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                  )}
+                </button>
+              </div>
             </div>
 
+            {/* Error */}
             {error && (
-              <div className="rounded-2xl bg-red-50 dark:bg-red-900/20 p-3 text-sm text-red-600 dark:text-red-400">
+              <div className="rounded-2xl bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-600">
                 {error}
               </div>
             )}
 
+            {/* Submit */}
             <button
               type="submit"
-              disabled={loading || otp.length !== 6}
-              className="w-full rounded-2xl bg-[#4ECDC4] hover:bg-[#3EBCB4] px-6 py-3 text-base font-semibold text-white transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#3EBCB4] focus:ring-offset-2 disabled:opacity-50"
-            >
-              {loading ? "Verifying..." : "Verify & Sign In"}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setStep("EMAIL")}
               disabled={loading}
-              className="w-full mt-2 text-sm text-[#8B70F6] hover:text-[#7A5FE8] dark:text-[#9D7DFF] dark:hover:text-[#8B70F6] font-medium disabled:opacity-50"
+              className="w-full rounded-2xl bg-[#8B70F6] hover:bg-[#7A5FE8] active:bg-[#6A4FD8] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#8B70F6] focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed mt-1"
             >
-              Back to Email
+              {loading ? (
+                <span className="flex items-center justify-center gap-2">
+                  <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                  </svg>
+                  Signing in...
+                </span>
+              ) : "Sign In"}
             </button>
           </form>
-        )}
 
-        {step === "EMAIL" && (
-          <p className="text-center text-sm text-[#6F6E6B] dark:text-[#B0B0B0] mt-5">
+          {/* Footer */}
+          <p className="text-center text-sm text-gray-500 mt-5">
             Don't have an account?{" "}
             <a
               href="/account/signup"
-              className="text-[#8B70F6] hover:text-[#7A5FE8] dark:text-[#9D7DFF] dark:hover:text-[#8B70F6] font-medium"
+              className="text-[#8B70F6] hover:text-[#7A5FE8] font-semibold transition-colors"
             >
               Sign up
             </a>
           </p>
-        )}
-
+        </div>
       </div>
     </div>
   );

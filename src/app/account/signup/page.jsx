@@ -1,5 +1,39 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import useAuth from "@/utils/useAuth";
+
+function CheckIcon({ passed }) {
+  return passed ? (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-green-500 shrink-0">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  ) : (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-gray-300 shrink-0">
+      <circle cx="12" cy="12" r="10" />
+    </svg>
+  );
+}
+
+function validatePassword(password, name, email) {
+  const emailLocal = email ? email.split("@")[0].toLowerCase() : "";
+  const nameLower = name ? name.toLowerCase() : "";
+  const pwLower = password.toLowerCase();
+
+  return {
+    minLength: password.length >= 8,
+    hasUppercase: /[A-Z]/.test(password),
+    hasLowercase: /[a-z]/.test(password),
+    hasNumber: /[0-9]/.test(password),
+    hasSpecial: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]/.test(password),
+    noUserInfo:
+      !emailLocal ||
+      (emailLocal.length < 3
+        ? true
+        : !pwLower.includes(emailLocal)) &&
+      (!nameLower ||
+        nameLower.length < 3 ||
+        !pwLower.includes(nameLower)),
+  };
+}
 
 export default function SignUpPage() {
   const [error, setError] = useState(null);
@@ -10,8 +44,25 @@ export default function SignUpPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [passwordTouched, setPasswordTouched] = useState(false);
 
   const { signUpWithCredentials } = useAuth();
+
+  const rules = useMemo(
+    () => validatePassword(password, name, email),
+    [password, name, email]
+  );
+
+  const allRulesPassed = Object.values(rules).every(Boolean);
+
+  const rulesList = [
+    { key: "minLength", label: "At least 8 characters" },
+    { key: "hasUppercase", label: "At least 1 uppercase letter" },
+    { key: "hasLowercase", label: "At least 1 lowercase letter" },
+    { key: "hasNumber", label: "At least 1 number" },
+    { key: "hasSpecial", label: "At least 1 special character" },
+    { key: "noUserInfo", label: "Cannot contain your name or email" },
+  ];
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -24,8 +75,9 @@ export default function SignUpPage() {
       return;
     }
 
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters");
+    if (!allRulesPassed) {
+      setPasswordTouched(true);
+      setError("Password does not meet all requirements");
       setLoading(false);
       return;
     }
@@ -115,8 +167,12 @@ export default function SignUpPage() {
                   name="password"
                   type={showPassword ? "text" : "password"}
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Create a password (min 6 characters)"
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setPasswordTouched(true);
+                  }}
+                  onBlur={() => setPasswordTouched(true)}
+                  placeholder="Create a password"
                   className="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-white text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#8B70F6]/30 focus:border-[#8B70F6] transition-colors text-sm pr-11"
                 />
                 <button
@@ -132,6 +188,20 @@ export default function SignUpPage() {
                   )}
                 </button>
               </div>
+
+              {/* Live password rules checklist */}
+              {passwordTouched && password.length > 0 && (
+                <div className="mt-2.5 rounded-2xl bg-gray-50 border border-gray-100 px-4 py-3 space-y-1.5">
+                  {rulesList.map(({ key, label }) => (
+                    <div key={key} className="flex items-center gap-2">
+                      <CheckIcon passed={rules[key]} />
+                      <span className={`text-xs ${rules[key] ? "text-green-600" : "text-gray-500"}`}>
+                        {label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Confirm Password */}
