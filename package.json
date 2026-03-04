@@ -4,7 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "react-router dev",
-		"build": "npx react-router build",
+		"build": "node node_modules/react-router/dist/cli/index.js build",
 		"start": "react-router-serve ./build/server/index.js",
 		"typecheck": "react-router typegen && tsc --noEmit",
 		"worker": "node scripts/email_worker.js"
